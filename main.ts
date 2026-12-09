@@ -23,7 +23,8 @@ if (LINE.trim().length < 1 || [...LINE].length > 199) {
 // that drops the star rating, the cat tree, or the cardboard box — or
 // adds a second line — fails here instead of before the judge.
 if (
-  !LINE.startsWith('★★☆☆☆') ||
+  !LINE.startsWith('★★☆☆☆ ') ||
+  [...LINE].filter((ch) => ch === '★').length !== 2 ||
   !LINE.includes('cat tree') ||
   !LINE.includes('cardboard box') ||
   LINE.includes('\n')
